@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{report}
+
+% Mathematics
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{bm}
+
+% Page layout
+\usepackage[margin=1in]{geometry}
+
+% Figures and visualization
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% Python code
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    backgroundcolor=\color{gray!5},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    breaklines=true,
+    showstringspaces=false,
+    frame=single
+}
+
+% Mathematical environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}{Example}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+
+% Hyperlinks
+\usepackage{hyperref}
+
+% Document information
+\title{Linear Algebra: Mathematical Notes}
+\author{Yuan}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\chapter{Vectors}
+
+\section{What is a Vector?}
+
+\subsection{Scalar and Vector}
+
+\begin{definition}[Scalar]
+A real scalar is a single real number
+represented by $a\in\mathbb{R}$.
+\end{definition}
+
+\begin{definition}[Vector]
+A real $n$-dimensional vector is an ordered
+collection of $n$ real numbers:
+\begin{equation}
+    \mathbf{a} =
+    \begin{bmatrix}
+        a_1 \\
+        a_2 \\
+        \vdots \\
+        a_n
+    \end{bmatrix}
+    \in \mathbb{R}^n.
+\end{equation}
+Each $a_i$ is called a component of the
+vector, and $n$ is its dimension.
+\end{definition}
+
+\subsection{Geometric Interpretation}
+
+A nonzero Euclidean vector has two
+fundamental characteristics:
+\begin{itemize}
+    \item Magnitude: the length of the vector.
+    \item Direction: the orientation of the vector.
+\end{itemize}
+
+The magnitude of a vector is given by
+its Euclidean norm:
+\begin{equation}
+    \|\mathbf{a}\|_2
+    = \sqrt{\sum_{i=1}^n a_i^2}.
+    \label{eq:vector_norm}
+\end{equation}
+
+\begin{example}
+Consider the two-dimensional vector
+$\mathbf{a}=[3,4]^\top$.
+
+By Equation~\eqref{eq:vector_norm},
+\begin{align*}
+    \|\mathbf{a}\|_2
+    &= \sqrt{3^2+4^2} \\
+    &= \sqrt{25} \\
+    &= 5.
+\end{align*}
+\end{example}
+
+\begin{remark}
+The magnitude of a vector is a scalar.
+The zero vector has magnitude zero and
+no unique direction.
+\end{remark}
+\subsection{Python Implementation}
+The Eculidean norm of a vector can be computed using NumPy.
+\begin{lstlisting}[caption={Computing the magnitued of vector}]
+import numpy as np
+a = np.array([3, 4])
+
+# Calculate the norm using its definition
+norm1 = np.sqrt(np.sum(a**2))
+
+# Calculate the norm using NumPy
+norm2 = np.lialg.norm(a)
+
+print(norm1)
+print(norm2)
+\end{lstlisting}
+
+
+\subsection{Vector Fields}
+
+\begin{definition}[Vector Field]
+A vector field assigns a vector to each
+point in its domain.
+A two-dimensional vector field is a mapping
+$\mathbf{F}:\mathbb{R}^2\rightarrow\mathbb{R}^2$
+of the form
+\begin{equation}
+    \mathbf{F}(x_1,x_2)
+    =
+    \begin{bmatrix}
+        F_1(x_1,x_2) \\
+        F_2(x_1,x_2)
+    \end{bmatrix}.
+\end{equation}
+\end{definition}
+
+\begin{example}
+Consider the vector field
+$\mathbf{F}(x_1,x_2)=[-x_2,x_1]^\top$.
+At the point $(1,0)$, we have
+\begin{equation}
+    \mathbf{F}(1,0)
+    =
+    \begin{bmatrix}
+        0 \\ 1
+    \end{bmatrix}.
+\end{equation}
+\end{example}
+
+\subsection{Magnitude and Direction}
+
+Vectors with the same magnitude do not
+necessarily have the same direction.
+
+Consider
+\begin{equation}
+    \mathbf{a}=
+    \begin{bmatrix}3\\4\end{bmatrix},
+    \quad
+    \mathbf{b}=
+    \begin{bmatrix}-4\\3\end{bmatrix},
+    \quad
+    \mathbf{c}=
+    \begin{bmatrix}-3\\-4\end{bmatrix}.
+\end{equation}
+
+Their Euclidean norms satisfy
+\begin{align*}
+    \|\mathbf{a}\|_2
+    &=\sqrt{3^2+4^2}=5,\\
+    \|\mathbf{b}\|_2
+    &=\sqrt{(-4)^2+3^2}=5,\\
+    \|\mathbf{c}\|_2
+    &=\sqrt{(-3)^2+(-4)^2}=5.
+\end{align*}
+
+\begin{definition}[Orthogonality]
+Two real vectors $\mathbf{a}$ and
+$\mathbf{b}$ are orthogonal if
+$\mathbf{a}^\top\mathbf{b}=0$.
+\end{definition}
+
+For the vectors above,
+\begin{align*}
+    \mathbf{a}^\top\mathbf{b}
+    &=3(-4)+4(3)\\
+    &=0.
+\end{align*}
+Therefore, $\mathbf{a}\perp\mathbf{b}$.
+
+Furthermore, since $\mathbf{c}=-\mathbf{a}$,
+we have $\mathbf{a}+\mathbf{c}=\mathbf{0}$.
+
+\subsection{Geometric Interpretation of a Fixed Norm}
+
+For $\mathbf{x}\in\mathbb{R}^2$ and $r>0$,
+the condition $\|\mathbf{x}\|_2=r$
+is equivalent to
+\begin{equation}
+    x_1^2+x_2^2=r^2.
+\end{equation}
+
+Geometrically, this equation defines a
+circle with radius $r$ centered at the origin.
+
+\subsection{RGB Color Representation}
+
+A normalized RGB color can be represented
+as a three-dimensional vector:
+\begin{equation}
+    \mathbf{x}=
+    \begin{bmatrix}
+        R\\G\\B
+    \end{bmatrix}
+    \in[0,1]^3.
+\end{equation}
+
+Each component represents the intensity
+of red, green, or blue light.
+
+For example, the additive combination
+of red and green light produces yellow:
+\begin{equation}
+    \begin{bmatrix}1\\0\\0\end{bmatrix}
+    +
+    \begin{bmatrix}0\\1\\0\end{bmatrix}
+    =
+    \begin{bmatrix}1\\1\\0\end{bmatrix}.
+\end{equation}
+
+\begin{remark}
+The normalized RGB color set $[0,1]^3$
+is a proper subset of $\mathbb{R}^3$.
+\end{remark}
+
+\subsection{Numerical Verification}
+
+\begin{lstlisting}[caption={Vector properties}]
+import numpy as np
+
+a = np.array([3, 4])
+b = np.array([-4, 3])
+c = np.array([-3, -4])
+
+# Euclidean norms
+print(np.linalg.norm(a))
+print(np.linalg.norm(b))
+print(np.linalg.norm(c))
+
+# Orthogonality
+print(a @ b)
+
+# Opposite vectors
+print(a + c)
+\end{lstlisting}
+
+\end{document}
